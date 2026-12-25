@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { WaveCanvas } from "./features/wave/WaveCanvas";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -12,7 +12,7 @@ const STORAGE = {
 };
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => localStorage.getItem(STORAGE.room) ?? "default");
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [myIndex, setMyIndex] = useState(() =>
     Math.max(0, Number(localStorage.getItem(STORAGE.myIndex) ?? "0")),
   );
