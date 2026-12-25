@@ -1,20 +1,13 @@
+import { MAX_PLACES } from "../wave/row";
+
 type Props = {
   myIndex: number;
   onMyIndexChange: (next: number) => void;
-  totalPhones: number;
-  onTotalPhonesChange: (next: number) => void;
   speed: number;
   onSpeedChange: (next: number) => void;
 };
 
-export function SettingsExtras({
-  myIndex,
-  onMyIndexChange,
-  totalPhones,
-  onTotalPhonesChange,
-  speed,
-  onSpeedChange,
-}: Props) {
+export function SettingsExtras({ myIndex, onMyIndexChange, speed, onSpeedChange }: Props) {
   return (
     <>
       <label>
@@ -22,22 +15,11 @@ export function SettingsExtras({
         <input
           type="number"
           min={1}
-          max={totalPhones}
+          max={MAX_PLACES}
           value={myIndex + 1}
           onChange={(e) =>
-            onMyIndexChange(Math.max(0, Math.min(totalPhones - 1, Number(e.target.value) - 1)))
+            onMyIndexChange(Math.max(0, Math.min(MAX_PLACES, Number(e.target.value)) - 1))
           }
-        />
-      </label>
-
-      <label>
-        <span>Total phones in row</span>
-        <input
-          type="number"
-          min={1}
-          max={20}
-          value={totalPhones}
-          onChange={(e) => onTotalPhonesChange(Math.max(1, Math.min(20, Number(e.target.value))))}
         />
       </label>
 

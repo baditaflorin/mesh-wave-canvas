@@ -9,23 +9,23 @@
 
 **Live:** https://baditaflorin.github.io/mesh-wave-canvas/
 
-Lay 3+ phones side by side, left to right. Tell each one its position in Settings (`1`, `2`, `3`, …) and the total count. Tap any phone. A ripple expands from your touch point, crosses the gap into the next phone, and keeps going — as if all the phones were one big screen.
+Lay your phones side by side and connect them all. A small map of the row at the bottom shows every phone; on each phone, tap the place where it lies (or drag its dot there). Tap any phone. A ripple expands from your touch point, crosses the gap into the next phone, and keeps going — as if all the phones were one big screen.
 
 ## How it works
 
-The phones share a **single virtual canvas** that is `totalPhones × screenWidth` wide and `1 × screenHeight` tall. Every tap is recorded into a shared `Y.Array` with normalized coordinates `(x, y)` in that virtual space, plus `t0 = meshNow()` and a hue.
+The phones share a **single virtual canvas**, one phone after the other from left to right. Every tap is recorded into a shared `Y.Array` with its place `at` along the row, counted in phones (`2.5` is the middle of the third phone), its height `y`, plus `t0 = meshNow()` and a hue. Each phone also tells the others which place it has, so no two phones share one.
 
 On every animation frame, each phone:
 
 1. Picks up the live ripple list.
-2. For each ripple, computes the local pixel coordinate by translating the shared-space center against this phone's slice (`localX = x * sharedWidth − myIndex * screenWidth`).
+2. For each ripple, computes the local pixel coordinate by translating the shared-space center against this phone's slice (`localX = (at − myIndex) * screenWidth`).
 3. Draws concentric circles at the computed center with `radius = (meshNow − t0) × speed`. If the center is offscreen but the expanding radius reaches the viewport, only the visible arc is drawn — naturally giving you "ripple flowing in from the left."
 
 Because the mesh clock is shared and the geometry is shared, every phone draws the ripple at the same wall-clock-instant in the same shared-space position. The ripple flows across the gap with no extra coordination.
 
 ## Privacy threat model
 
-See [docs/privacy.md](docs/privacy.md). Wire payload: per-ripple `{ x, y, t0, hue, originIndex, id }`. No identity, no location, nothing sensitive.
+See [docs/privacy.md](docs/privacy.md). Wire payload: per-ripple `{ at, x, y, t0, hue, originIndex, id }`, and per phone its place in the row. No identity, no location, nothing sensitive.
 
 ## Architecture
 

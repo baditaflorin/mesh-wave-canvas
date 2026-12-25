@@ -84,10 +84,11 @@ body,
 .wave-hud {
   position: absolute;
   top: max(env(safe-area-inset-top), 1rem);
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0.75rem;
+  /* Leave the right side to Invite and ⚙. */
+  max-width: calc(100% - 9.5rem);
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.8);
   background: rgba(0, 0, 0, 0.55);
   padding: 0.4em 0.9em;
   border-radius: 999px;
@@ -110,6 +111,68 @@ body,
   border-radius: 14px;
   backdrop-filter: blur(6px);
   pointer-events: none;
+}
+
+.wave-map {
+  position: absolute;
+  bottom: calc(max(env(safe-area-inset-bottom), 0.5rem) + 1.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 1.5rem);
+  padding: 0.55rem 0.6rem 0.6rem;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+
+.wave-map p {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  color: rgba(232, 232, 255, 0.85);
+}
+
+.wave-map-row {
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  touch-action: none;
+}
+
+.wave-map-row button {
+  flex: 0 1 46px;
+  width: 46px;
+  min-width: 0;
+  height: 58px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.wave-map-row span {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  border: 1.5px dashed rgba(232, 232, 255, 0.4);
+  border-radius: 7px;
+}
+
+.wave-map-row .is-taken span {
+  border-style: solid;
+  background: rgba(232, 232, 255, 0.18);
+}
+
+.wave-map-row [aria-pressed="true"] span {
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: #08081a;
+  font-weight: 700;
 }
 
 .version-badge {
