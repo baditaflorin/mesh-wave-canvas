@@ -261,8 +261,8 @@ export function WaveCanvas({ roomId, myIndex, totalPhones, speedPxPerSec }: Prop
       </div>
       {peers === 0 ? (
         <div className="wave-solo-hint">
-          Tap anywhere to start a ripple. Open this page on another phone (same room) and lay them
-          side by side — the wave flows across the gap.
+          Tap anywhere to start a ripple. Tap Invite and scan the code with another phone, then lay
+          them side by side — the wave flows across the gap.
         </div>
       ) : null}
     </div>
